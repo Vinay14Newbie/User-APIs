@@ -15,12 +15,15 @@ export const fetchUsersService = async (query) => {
   }
 
   // sort
-  if (sort) {
+  if (sort && ["name", "email"].includes(sort)) {
     users.sort((a, b) => {
+      const aValue = a[sort] ? String(a[sort]).toLowerCase() : "";
+      const bValue = b[sort] ? String(b[sort]).toLowerCase() : "";
+
       if (order === "desc") {
-        return b[sort]?.localeCompare(a[sort]);
+        return bValue.localeCompare(aValue);
       }
-      return a[sort]?.localeCompare(b[sort]);
+      return aValue.localeCompare(bValue);
     });
   }
 

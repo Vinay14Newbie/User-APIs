@@ -35,6 +35,11 @@ export const createUserController = async (req, res) => {
     return res.status(400).json({ message: "Name & Email required" });
   }
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ message: "Invalid email format" });
+  }
+
   const user = await addUserService(req.body);
 
   res.status(201).json(user);
@@ -42,6 +47,15 @@ export const createUserController = async (req, res) => {
 
 // PUT /users/:id
 export const updateUserController = async (req, res) => {
+  const { email } = req.body;
+
+  if (email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ message: "Invalid email format" });
+    }
+  }
+
   const updatedUser = await modifyUserService(req.params.id, req.body);
 
   if (!updatedUser) {
